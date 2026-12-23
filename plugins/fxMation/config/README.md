@@ -50,3 +50,7 @@ if (Test-Path "$env:USERPROFILE\.fxmation\fx-settings.json") {
 ```
 
 Đừng sửa file `fx-settings-default.json`; test `test_config` kiểm tra nó luôn khớp với giá trị mặc định trong code.
+
+## Liên hệ
+
+- **Email:** [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)

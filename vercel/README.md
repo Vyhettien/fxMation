@@ -21,3 +21,7 @@ npx --yes serve vercel -l 3000
 ## Deploy to Vercel
 
 Set **Root Directory** to `vercel`, **Framework Preset** to `Other`, and leave Build Command empty (or run `npx vercel` inside `vercel/`).
+
+## Contact
+
+- **Email:** [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)

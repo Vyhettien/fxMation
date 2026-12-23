@@ -108,3 +108,7 @@ strokes (no font), and the symbols (store arrow, radical, etc.) are original dra
 
 Original artwork. Lettering comes from the project's `fxMation Keys` font (SIL OFL 1.1, built from
 Rajdhani and STIX Two), as outlines without the key frames. No logo, brand or model name is drawn.
+
+## Contact
+
+- **Email:** [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)

@@ -49,6 +49,7 @@
 | [11. Cấu trúc thư mục plugin](#11-cấu-trúc-thư-mục-plugin) | [11. Plugin folder structure](#11-plugin-folder-structure) |
 | [12. Phát triển và kiểm thử](#12-phát-triển-và-kiểm-thử) | [12. Development and testing](#12-development-and-testing) |
 | [13. Giấy phép](#13-giấy-phép) | [13. License](#13-license) |
+| [14. Liên hệ](#14-liên-hệ) | [14. Contact](#14-contact) |
 
 ---
 
@@ -344,6 +345,12 @@ pwsh -NoProfile -File dev-tests\run-tests.ps1 -Compiler msvc
 
 ---
 
+## 14. Liên hệ
+
+- **Email:** [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)
+
+---
+
 # English
 
 <p align="right"><a href="#tiếng-việt">Tiếng Việt ↑</a> &nbsp;|&nbsp; <a href="#mục-lục-ngôn-ngữ--language-table-of-contents">Table of Contents ↑</a> &nbsp;|&nbsp; <a href="../../README_en.md">Root README ↑</a></p>
@@ -633,3 +640,9 @@ pwsh -NoProfile -File dev-tests\run-tests.ps1 -Compiler msvc
 
 - **Source code & `nlohmann/json`:** **MIT**, see [LICENSE](../../LICENSE).
 - **`fxMation Keys` fonts and fxMation-drawn calculator face & icons:** **SIL Open Font License 1.1**, see [src/keycaps/OFL.txt](src/keycaps/OFL.txt). Built from **Rajdhani** (`Copyright (c) 2014, Indian Type Foundry`) and **STIX Two** (`Copyright 2001-2021 The STIX Fonts Project Authors`), also under SIL OFL 1.1.
+
+---
+
+## 14. Contact
+
+- **Email:** [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)

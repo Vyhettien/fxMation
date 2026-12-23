@@ -182,3 +182,9 @@ Ngoài font, từng phím trong 121 phím đều có sẵn ảnh rời **SVG và
 
 - **Mã nguồn & thư viện `nlohmann/json`:** **MIT**, xem [LICENSE](LICENSE).
 - **Bộ font `fxMation Keys`, mặt máy tính và biểu tượng do fxMation vẽ:** **SIL Open Font License 1.1**, xem [keycaps/OFL.txt](keycaps/OFL.txt). Bộ font sử dụng **Rajdhani** (`Copyright (c) 2014, Indian Type Foundry`) và **STIX Two** (`Copyright 2001-2021 The STIX Fonts Project Authors`), cùng giấy phép SIL OFL 1.1.
+
+---
+
+## 7. Liên hệ
+
+- **Email:** [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)

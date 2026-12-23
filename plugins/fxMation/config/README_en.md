@@ -50,3 +50,7 @@ if (Test-Path "$env:USERPROFILE\.fxmation\fx-settings.json") {
 ```
 
 Do not edit `fx-settings-default.json`: `test_config` checks that it matches the defaults in the code.
+
+## Contact
+
+- **Email:** [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)
