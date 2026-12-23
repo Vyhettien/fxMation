@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ủng hộ fxMation — quét mã QR hoặc kết nối với tác giả để tiếp sức cho dự án mã nguồn mở.">
+<title>fxMation — Ủng hộ dự án</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="scripts/theme.js"></script>
+<link rel="stylesheet" href="styles/site.css">
+</head>
+<body data-page="donate">
+<a class="skip-link" href="#main" data-i18n="app.skip">Chuyển tới nội dung</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="fxMation" width="150" height="26">
+      <span class="brand-lcd-tag">v.0.12.23</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+      <a href="features.html" data-i18n="nav.features">Tính năng</a>
+      <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+      <a href="supportme.html" class="is-active" aria-current="page" data-i18n="nav.donate">Ủng hộ</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="hdr-btn" id="btn-theme">
+        <span id="theme-icon" data-icon="moon" data-icon-size="16"></span>
+      </button>
+      <button type="button" class="hdr-btn" id="btn-lang">
+        <span data-icon="globe" data-icon-size="15"></span>
+        <span id="lang-code">EN</span>
+      </button>
+      <a class="hdr-btn hdr-btn-accent" href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">
+        <span data-icon="github" data-icon-size="15"></span>
+        <span class="hdr-gh-text" data-i18n="nav.github">GitHub</span>
+      </a>
+      <button type="button" class="hdr-btn menu-toggle" id="btn-menu" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria="nav.menu">
+        <svg class="fx-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile navigation">
+  <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+  <a href="features.html" data-i18n="nav.features">Tính năng</a>
+  <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+  <a href="supportme.html" class="is-active" aria-current="page" data-i18n="nav.donate">Ủng hộ</a>
+</nav>
+
+<main id="main">
+  <section class="page-section">
+    <div class="container">
+      <header class="page-head">
+        <span class="eyebrow donate-eyebrow"><span data-icon="heart" data-icon-size="13"></span><span data-i18n="donate.eyebrow">Ủng hộ dự án</span></span>
+        <h1 class="page-title" data-i18n="donate.title">Ủng hộ fxMation</h1>
+        <p class="page-sub" data-i18n="donate.sub"></p>
+      </header>
+
+      <div class="donate-grid">
+        <!-- Featured Donate QR Card -->
+        <article class="donate-qr-card">
+          <div class="donate-qr-head">
+            <img src="assets/logo.svg" alt="fxMation" width="138" height="24">
+            <span class="donate-qr-badge" data-i18n="donate.qrBadge">Donate QR</span>
+          </div>
+
+          <div class="donate-qr-body">
+            <button type="button" class="donate-qr-frame" data-zoom-src="assets/donate-qr.jpg" data-zoom-title="#donate-qr-title" aria-label="Zoom Donate QR">
+              <img src="assets/donate-qr.jpg" alt="fxMation Donate QR" width="320" height="320">
+            </button>
+            <h2 class="donate-qr-title" id="donate-qr-title" data-i18n="donate.qrTitle">Quét mã bằng ứng dụng ngân hàng</h2>
+            <p class="donate-qr-hint" data-i18n="donate.qrHint"></p>
+            <div class="donate-qr-actions">
+              <button type="button" class="btn btn-sm" data-zoom-src="assets/donate-qr.jpg" data-zoom-title="#donate-qr-title">
+                <span data-icon="zoomIn" data-icon-size="14"></span>
+                <span data-i18n="donate.btnZoom">Phóng to QR</span>
+              </button>
+              <a class="btn btn-sm btn-primary" href="assets/donate-qr.jpg" download="fxMation-Donate-QR.jpg">
+                <span data-icon="download" data-icon-size="14"></span>
+                <span data-i18n="donate.btnSave">Tải ảnh QR</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="donate-qr-foot" data-i18n="donate.thanks">Cảm ơn sự ủng hộ của bạn!</div>
+        </article>
+
+        <!-- Side column: Ways to support + Author / Contact channels -->
+        <div class="donate-side">
+          <article class="card">
+            <h2 data-i18n="donate.whyTitle">Vì sao ủng hộ?</h2>
+            <p class="donate-lead" data-i18n="donate.whyDesc"></p>
+            <ul class="donate-list">
+              <li>
+                <span class="donate-dot is-warm" aria-hidden="true"></span>
+                <span data-i18n="donate.w1"></span>
+              </li>
+              <li>
+                <span class="donate-dot is-ok" aria-hidden="true"></span>
+                <span data-i18n="donate.w2"></span>
+              </li>
+              <li>
+                <span class="donate-dot is-blue" aria-hidden="true"></span>
+                <span data-i18n="donate.w3"></span>
+              </li>
+            </ul>
+            <div class="donate-star-row">
+              <a class="btn btn-sm btn-primary" href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">
+                <span data-icon="github" data-icon-size="15"></span>
+                <span data-i18n="donate.btnStar">Tặng Star trên GitHub</span>
+              </a>
+              <a class="btn btn-sm" href="https://github.com/Vyhettien/fxMation/issues" target="_blank" rel="noopener noreferrer">
+                <span data-icon="external" data-icon-size="14"></span>
+                <span data-i18n="donate.btnIssue">Góp ý / Báo lỗi</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2 data-i18n="donate.contactTitle">Kết nối &amp; Liên hệ</h2>
+            <div class="social-list">
+              <a class="social-item" href="https://github.com/Vyhettien" target="_blank" rel="noopener noreferrer">
+                <span class="social-ico is-gh" data-icon="github" data-icon-size="18"></span>
+                <div class="social-meta">
+                  <span class="social-label">GitHub</span>
+                  <span class="social-val">@Vyhettien</span>
+                </div>
+                <span class="social-act" data-icon="external" data-icon-size="14"></span>
+              </a>
+
+              <a class="social-item" href="https://www.facebook.com/vyxdi4444" target="_blank" rel="noopener noreferrer">
+                <span class="social-ico is-fb" data-icon="facebook" data-icon-size="18"></span>
+                <div class="social-meta">
+                  <span class="social-label">Facebook</span>
+                  <span class="social-val">@vyxdi4444</span>
+                </div>
+                <span class="social-act" data-icon="external" data-icon-size="14"></span>
+              </a>
+
+              <div class="social-item is-static is-wide">
+                <span class="social-ico is-dc" data-icon="discord" data-icon-size="18"></span>
+                <div class="social-meta">
+                  <span class="social-label">Discord</span>
+                  <span class="social-val">red_hat.</span>
+                </div>
+                <button type="button" class="btn btn-sm" data-copy-inline="red_hat." data-i18n="common.copy">Sao chép</button>
+              </div>
+
+              <div class="social-item is-static is-wide">
+                <span class="social-ico is-mail" data-icon="mail" data-icon-size="18"></span>
+                <div class="social-meta">
+                  <span class="social-label">Email</span>
+                  <a class="social-val social-val-link" href="mailto:xxorleans0@gmail.com">xxorleans0@gmail.com</a>
+                </div>
+                <button type="button" class="btn btn-sm" data-copy-inline="xxorleans0@gmail.com" data-i18n="common.copy">Sao chép</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <nav class="page-pager" aria-label="Page navigation">
+        <a class="pager-link" href="guide.html">
+          <span class="pager-meta" data-i18n="pager.prev">Trước</span>
+          <span class="pager-title">← <span data-i18n="nav.guide">Hướng dẫn</span></span>
+        </a>
+        <a class="pager-link is-next" href="index.html">
+          <span class="pager-meta" data-i18n="pager.home">Trang chủ</span>
+          <span class="pager-title"><span data-i18n="nav.intro">Giới thiệu</span> <span data-icon="arrowRight" data-icon-size="15"></span></span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" alt="fxMation" width="138" height="24">
+      <p data-i18n="footer.desc"></p>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+        <a href="features.html" data-i18n="part.p1Title">Plugin</a>
+        <a href="features-font.html" data-i18n="part.p2Title">Font</a>
+        <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+        <a href="supportme.html" data-i18n="nav.donate">Ủng hộ</a>
+        <a href="fonts/OFL.txt" target="_blank" rel="noopener noreferrer" data-i18n="footer.ofl">Giấy phép Font (OFL)</a>
+        <a href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:xxorleans0@gmail.com">xxorleans0@gmail.com</a>
+      </div>
+      <p class="footer-lic" data-i18n="footer.lic"></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-head">
+    <h3 id="lb-title">fxMation</h3>
+    <button type="button" class="btn btn-sm" id="lb-close">
+      <span data-icon="close" data-icon-size="14"></span>
+      <span data-i18n="common.close">Đóng</span>
+    </button>
+  </div>
+  <div class="lb-media"><img id="lb-img" alt=""></div>
+  <p class="lb-caption" id="lb-caption"></p>
+</dialog>
+
+<script src="scripts/icons.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/site.js"></script>
+</body>
+</html>

@@ -11,6 +11,7 @@ Served directly by Vercel with `"cleanUrls": true` in `vercel.json`:
 - `features-font.html` (`/features-font`) — **Tính năng · Phần 2 (Bộ font `fxMation Keys`):** Interactive Font Studio with virtual keypad, 3 font styles, preview media, and 121 standalone SVG/PNG assets.
 - `guide.html` (`/guide`) — **Hướng dẫn · Phần 1 (Plugin AI):** Requirements, Claude Code & Antigravity setup, first-time `fx-setup` timeline, Dashboard/CLI commands, and Plugin diagnostics.
 - `guide-font.html` (`/guide-font`) — **Hướng dẫn · Phần 2 (Bộ font `fxMation Keys`):** Standalone 3-step Word/PowerPoint setup, clickable key syntax cheat-sheet, KEYMAP PDFs, and Font troubleshooting.
+- `supportme.html` (`/supportme`) — **Ủng hộ / Donate:** Dedicated support page with scannable Donate QR card and author contact links.
 
 ## Run locally
 
