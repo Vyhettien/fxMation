@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Phần 1: Hướng dẫn cài đặt Plugin fxMation cho Claude Code & Antigravity, thiết lập lần đầu và cách xử lý nhanh khi gặp trục trặc.">
+<title>fxMation — Hướng dẫn cài Plugin AI</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="scripts/theme.js"></script>
+<link rel="stylesheet" href="styles/site.css">
+</head>
+<body data-page="guide">
+<a class="skip-link" href="#main" data-i18n="app.skip">Chuyển tới nội dung</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="fxMation" width="150" height="26">
+      <span class="brand-lcd-tag">v.0.12.23</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+      <a href="features.html" data-i18n="nav.features">Tính năng</a>
+      <a href="guide.html" class="is-active" aria-current="page" data-i18n="nav.guide">Hướng dẫn</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="hdr-btn" id="btn-theme">
+        <span id="theme-icon" data-icon="moon" data-icon-size="16"></span>
+      </button>
+      <button type="button" class="hdr-btn" id="btn-lang">
+        <span data-icon="globe" data-icon-size="15"></span>
+        <span id="lang-code">EN</span>
+      </button>
+      <a class="hdr-btn hdr-btn-accent" href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">
+        <span data-icon="github" data-icon-size="15"></span>
+        <span class="hdr-gh-text" data-i18n="nav.github">GitHub</span>
+      </a>
+      <button type="button" class="hdr-btn menu-toggle" id="btn-menu" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria="nav.menu">
+        <svg class="fx-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile navigation">
+  <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+  <a href="features.html" data-i18n="nav.features">Tính năng</a>
+  <a href="guide.html" class="is-active" aria-current="page" data-i18n="nav.guide">Hướng dẫn</a>
+</nav>
+
+<main id="main">
+  <section class="page-section">
+    <div class="container">
+      <!-- Dedicated 2-Part Switcher -->
+      <nav class="part-switcher" aria-label="Switch between Plugin and Font guide">
+        <a class="part-tab is-plugin-tab is-active" href="guide.html" aria-current="page">
+          <div class="part-tab-left">
+            <span class="part-tab-kicker" data-i18n="part.p1Kicker">PHẦN 1 · PLUGIN CHO AI</span>
+            <span class="part-tab-title" data-i18n="part.p1Title">Plugin AI bấm máy &amp; Bảng điều khiển</span>
+            <span class="part-tab-sub" data-i18n="part.p1GuideSub"></span>
+          </div>
+          <span class="part-tab-badge" data-i18n="part.badgeActive">Đang xem</span>
+        </a>
+        <a class="part-tab is-font-tab" href="guide-font.html">
+          <div class="part-tab-left">
+            <span class="part-tab-kicker" data-i18n="part.p2Kicker">PHẦN 2 · BỘ FONT ĐỘC LẬP</span>
+            <span class="part-tab-title" data-i18n="part.p2Title">Bộ font nút bấm fxMation Keys</span>
+            <span class="part-tab-sub" data-i18n="part.p2GuideSub"></span>
+          </div>
+          <span class="part-tab-badge" data-i18n="part.badgeOpen">Xem phần này →</span>
+        </a>
+      </nav>
+
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow" data-i18n="guidePlugin.eyebrow">Phần 1 · Hướng dẫn cài Plugin AI</span>
+          <h1 class="page-title" data-i18n="guidePlugin.title">Cài đặt dễ dàng trong vài phút</h1>
+          <p data-i18n="guidePlugin.sub"></p>
+        </div>
+      </div>
+
+      <div class="guide-stack">
+        <!-- 1. Requirements -->
+        <article class="card" id="guide-req">
+          <h2 data-i18n="guide.reqTitle"></h2>
+          <div class="req-grid">
+            <div class="req-item">
+              <div class="req-top"><h3 data-i18n="guide.req1T"></h3><span class="req-badge" data-i18n="guide.bReq"></span></div>
+              <p data-i18n="guide.req1D"></p>
+            </div>
+            <div class="req-item">
+              <div class="req-top"><h3 data-i18n="guide.req2T"></h3><span class="req-badge" data-i18n="guide.bReq"></span></div>
+              <p data-i18n="guide.req2D"></p>
+            </div>
+            <div class="req-item">
+              <div class="req-top"><h3 data-i18n="guide.req3T"></h3><span class="req-badge" data-i18n="guide.bReq"></span></div>
+              <p data-i18n="guide.req3D"></p>
+            </div>
+            <div class="req-item is-opt">
+              <div class="req-top"><h3 data-i18n="guide.req4T"></h3><span class="req-badge" data-i18n="guide.bAuto"></span></div>
+              <p data-i18n="guide.req4D"></p>
+            </div>
+            <div class="req-item is-opt">
+              <div class="req-top"><h3 data-i18n="guide.req5T"></h3><span class="req-badge" data-i18n="guide.bOpt"></span></div>
+              <p data-i18n="guide.req5D"></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Install Plugin -->
+        <article class="card" id="guide-install">
+          <div class="card-head-row">
+            <h2 data-i18n="guide.instTitle"></h2>
+            <div class="seg-control" id="install-seg" role="group" aria-label="AI client">
+              <button type="button" class="seg-btn" data-plat="claude" aria-pressed="true">Claude Code</button>
+              <button type="button" class="seg-btn" data-plat="antigravity" aria-pressed="false">Antigravity</button>
+            </div>
+          </div>
+
+          <div data-install-pane="claude">
+            <p data-i18n="guide.instClaudeChat"></p>
+            <div class="code-block">
+              <div class="code-head">
+                <span class="code-head-left"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>Claude Code</span>
+                <button type="button" class="code-copy" data-copy-target="cmd-claude-chat">
+                  <span data-icon="copy" data-icon-size="13"></span>
+                  <span data-copy-label data-i18n="common.copy">Sao chép</span>
+                </button>
+              </div>
+              <pre id="cmd-claude-chat"><span class="tok-cmd">/plugin</span> marketplace add <span class="tok-flag">Vyhettien/fxMation</span>
+<span class="tok-cmd">/plugin</span> install <span class="tok-flag">fxmation@fxmation-marketplace</span></pre>
+            </div>
+
+            <p data-i18n="guide.instClaudePs"></p>
+            <div class="code-block">
+              <div class="code-head">
+                <span class="code-head-left"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>PowerShell</span>
+                <button type="button" class="code-copy" data-copy-target="cmd-claude-ps">
+                  <span data-icon="copy" data-icon-size="13"></span>
+                  <span data-copy-label data-i18n="common.copy">Sao chép</span>
+                </button>
+              </div>
+              <pre id="cmd-claude-ps"><span class="tok-cmd">claude</span> plugin marketplace add <span class="tok-flag">Vyhettien/fxMation</span>
+<span class="tok-cmd">claude</span> plugin install <span class="tok-flag">fxmation@fxmation-marketplace</span></pre>
+            </div>
+
+            <p data-i18n="guide.instClaudeUpd"></p>
+            <div class="code-block">
+              <div class="code-head">
+                <span class="code-head-left"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>PowerShell</span>
+                <button type="button" class="code-copy" data-copy-target="cmd-claude-upd">
+                  <span data-icon="copy" data-icon-size="13"></span>
+                  <span data-copy-label data-i18n="common.copy">Sao chép</span>
+                </button>
+              </div>
+              <pre id="cmd-claude-upd"><span class="tok-cmd">claude</span> plugin marketplace update <span class="tok-flag">fxmation-marketplace</span>
+<span class="tok-cmd">claude</span> plugin update <span class="tok-flag">fxmation@fxmation-marketplace</span></pre>
+            </div>
+          </div>
+
+          <div data-install-pane="antigravity" hidden>
+            <p data-i18n="guide.instAgyGit"></p>
+            <div class="code-block">
+              <div class="code-head">
+                <span class="code-head-left"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>PowerShell</span>
+                <button type="button" class="code-copy" data-copy-target="cmd-agy-git">
+                  <span data-icon="copy" data-icon-size="13"></span>
+                  <span data-copy-label data-i18n="common.copy">Sao chép</span>
+                </button>
+              </div>
+              <pre id="cmd-agy-git"><span class="tok-cmd">git</span> clone <span class="tok-flag">https://github.com/Vyhettien/fxMation</span>
+<span class="tok-cmd">agy</span> plugin install <span class="tok-flag">fxMation/plugins/fxMation</span></pre>
+            </div>
+
+            <p data-i18n="guide.instAgyZip"></p>
+            <div class="code-block">
+              <div class="code-head">
+                <span class="code-head-left"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>PowerShell</span>
+                <button type="button" class="code-copy" data-copy-target="cmd-agy-zip">
+                  <span data-icon="copy" data-icon-size="13"></span>
+                  <span data-copy-label data-i18n="common.copy">Sao chép</span>
+                </button>
+              </div>
+              <pre id="cmd-agy-zip"><span class="tok-cmd">agy</span> plugin install <span class="tok-flag">C:\fxMation\plugins\fxMation</span></pre>
+            </div>
+
+            <p data-i18n="guide.instAgyUpd"></p>
+            <div class="code-block">
+              <div class="code-head">
+                <span class="code-head-left"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>PowerShell</span>
+                <button type="button" class="code-copy" data-copy-target="cmd-agy-upd">
+                  <span data-icon="copy" data-icon-size="13"></span>
+                  <span data-copy-label data-i18n="common.copy">Sao chép</span>
+                </button>
+              </div>
+              <pre id="cmd-agy-upd"><span class="tok-cmd">git</span> -C fxMation pull
+<span class="tok-cmd">agy</span> plugin install <span class="tok-flag">fxMation/plugins/fxMation</span></pre>
+            </div>
+
+            <div class="callout" data-i18n="guide.instAgyNote"></div>
+          </div>
+        </article>
+
+        <!-- 3. First-time Setup -->
+        <article class="card" id="guide-first">
+          <h2 data-i18n="guide.firstTitle"></h2>
+          <ol class="timeline">
+            <li class="tl-step"><span class="tl-dot">1</span><h3 data-i18n="guide.s1T"></h3><p data-i18n="guide.s1D"></p></li>
+            <li class="tl-step"><span class="tl-dot">2</span><h3 data-i18n="guide.s2T"></h3><p data-i18n="guide.s2D"></p></li>
+            <li class="tl-step"><span class="tl-dot">3</span><h3 data-i18n="guide.s3T"></h3><p data-i18n="guide.s3D"></p></li>
+            <li class="tl-step"><span class="tl-dot">4</span><h3 data-i18n="guide.s4T"></h3><p data-i18n="guide.s4D"></p></li>
+          </ol>
+        </article>
+
+        <!-- 4. Daily Use & Storage -->
+        <article class="card" id="guide-daily">
+          <h2 data-i18n="guide.dailyTitle"></h2>
+          <p style="margin:6px 0 12px;" data-i18n="guide.dailyIntro"></p>
+          <p data-i18n="guide.dailyDash"></p>
+          <div class="code-block">
+            <div class="code-head">
+              <span class="code-head-left"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>fxMation Dashboard</span>
+              <button type="button" class="code-copy" data-copy-target="cmd-dash">
+                <span data-icon="copy" data-icon-size="13"></span>
+                <span data-copy-label data-i18n="common.copy">Sao chép</span>
+              </button>
+            </div>
+            <pre id="cmd-dash"><span class="tok-cmd">.\bin\fxMation-dashboard.exe</span>                    <span class="tok-cmt"># Mở bảng điều khiển</span>
+<span class="tok-cmd">.\bin\fxMation-dashboard.exe</span> <span class="tok-flag">--shortcut</span>         <span class="tok-cmt"># Tạo lối tắt ngoài màn hình chính</span>
+<span class="tok-cmd">.\bin\fxMation-dashboard.exe</span> <span class="tok-flag">--stop</span>             <span class="tok-cmt"># Tắt bảng điều khiển</span></pre>
+          </div>
+
+          <div class="callout" data-i18n="guide.dailyStore"></div>
+        </article>
+
+        <!-- 5. Friendly Troubleshooting -->
+        <article class="card" id="guide-trouble">
+          <div class="card-head-row">
+            <h2 data-i18n="guide.trTitle"></h2>
+            <div class="search-wrap">
+              <span class="search-icon" data-icon="search" data-icon-size="15"></span>
+              <input type="search" id="trouble-search" data-i18n-placeholder="guide.trSearch" placeholder="Tìm nhanh…">
+            </div>
+          </div>
+
+          <div class="trouble-grid" id="trouble-list">
+            <div class="trouble-card"><div class="trouble-q" data-i18n="guide.tr1Q"></div><div class="trouble-a" data-i18n="guide.tr1A"></div></div>
+            <div class="trouble-card"><div class="trouble-q" data-i18n="guide.tr2Q"></div><div class="trouble-a" data-i18n="guide.tr2A"></div></div>
+            <div class="trouble-card"><div class="trouble-q" data-i18n="guide.tr3Q"></div><div class="trouble-a" data-i18n="guide.tr3A"></div></div>
+            <div class="trouble-card"><div class="trouble-q" data-i18n="guide.tr4Q"></div><div class="trouble-a" data-i18n="guide.tr4A"></div></div>
+            <div class="trouble-card"><div class="trouble-q" data-i18n="guide.tr5Q"></div><div class="trouble-a" data-i18n="guide.tr5A"></div></div>
+          </div>
+          <p id="trouble-empty" hidden style="margin-top:10px; color:var(--muted);" data-i18n="guide.trEmpty"></p>
+        </article>
+      </div>
+
+      <nav class="page-pager" aria-label="Page navigation">
+        <a class="pager-link" href="features.html">
+          <span class="pager-meta" data-i18n="pager.prev">Trang trước</span>
+          <span class="pager-title">← <span data-i18n="intro.p1BtnFeat">Xem tính năng Plugin</span></span>
+        </a>
+        <a class="pager-link is-next" href="guide-font.html">
+          <span class="pager-meta" data-i18n="part.p2Kicker">PHẦN 2 · BỘ FONT ĐỘC LẬP</span>
+          <span class="pager-title"><span data-i18n="intro.p2BtnGuide">Cách dùng trong Word</span> <span data-icon="arrowRight" data-icon-size="15"></span></span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" alt="fxMation" width="138" height="24">
+      <p data-i18n="footer.desc"></p>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+        <a href="features.html" data-i18n="part.p1Title">Plugin</a>
+        <a href="features-font.html" data-i18n="part.p2Title">Font</a>
+        <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+        <a href="fonts/OFL.txt" target="_blank" rel="noopener noreferrer" data-i18n="footer.ofl">Giấy phép Font (OFL)</a>
+        <a href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="footer-lic" data-i18n="footer.lic"></p>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts/icons.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Phần 1: Tính năng Plugin fxMation — Nhờ AI bấm máy tính fx-580VN X, quay GIF/MP4, làm ảnh từng bước cho Word và dùng bảng điều khiển trực quan.">
+<title>fxMation — Tính năng Plugin AI</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="scripts/theme.js"></script>
+<link rel="stylesheet" href="styles/site.css">
+</head>
+<body data-page="features">
+<a class="skip-link" href="#main" data-i18n="app.skip">Chuyển tới nội dung</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="fxMation" width="150" height="26">
+      <span class="brand-lcd-tag">v.0.12.23</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+      <a href="features.html" class="is-active" aria-current="page" data-i18n="nav.features">Tính năng</a>
+      <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="hdr-btn" id="btn-theme">
+        <span id="theme-icon" data-icon="moon" data-icon-size="16"></span>
+      </button>
+      <button type="button" class="hdr-btn" id="btn-lang">
+        <span data-icon="globe" data-icon-size="15"></span>
+        <span id="lang-code">EN</span>
+      </button>
+      <a class="hdr-btn hdr-btn-accent" href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">
+        <span data-icon="github" data-icon-size="15"></span>
+        <span class="hdr-gh-text" data-i18n="nav.github">GitHub</span>
+      </a>
+      <button type="button" class="hdr-btn menu-toggle" id="btn-menu" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria="nav.menu">
+        <svg class="fx-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile navigation">
+  <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+  <a href="features.html" class="is-active" aria-current="page" data-i18n="nav.features">Tính năng</a>
+  <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+</nav>
+
+<main id="main">
+  <section class="page-section">
+    <div class="container">
+      <!-- Dedicated 2-Part Switcher -->
+      <nav class="part-switcher" aria-label="Switch between Plugin and Font features">
+        <a class="part-tab is-plugin-tab is-active" href="features.html" aria-current="page">
+          <div class="part-tab-left">
+            <span class="part-tab-kicker" data-i18n="part.p1Kicker">PHẦN 1 · PLUGIN CHO AI</span>
+            <span class="part-tab-title" data-i18n="part.p1Title">Plugin AI bấm máy &amp; Bảng điều khiển</span>
+            <span class="part-tab-sub" data-i18n="part.p1FeatSub"></span>
+          </div>
+          <span class="part-tab-badge" data-i18n="part.badgeActive">Đang xem</span>
+        </a>
+        <a class="part-tab is-font-tab" href="features-font.html">
+          <div class="part-tab-left">
+            <span class="part-tab-kicker" data-i18n="part.p2Kicker">PHẦN 2 · BỘ FONT ĐỘC LẬP</span>
+            <span class="part-tab-title" data-i18n="part.p2Title">Bộ font nút bấm fxMation Keys</span>
+            <span class="part-tab-sub" data-i18n="part.p2FeatSub"></span>
+          </div>
+          <span class="part-tab-badge" data-i18n="part.badgeOpen">Xem phần này →</span>
+        </a>
+      </nav>
+
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow" data-i18n="featPlugin.eyebrow">Phần 1 · Plugin cho AI</span>
+          <h1 class="page-title" data-i18n="featPlugin.title">Để AI bấm máy và dựng ảnh hướng dẫn thay bạn</h1>
+          <p data-i18n="featPlugin.sub"></p>
+        </div>
+        <div class="chips" id="feat-filter" role="group" aria-label="Filter plugin features">
+          <button type="button" class="chip" data-cat="all" aria-pressed="true" data-i18n="feat.fAll">Xem tất cả</button>
+          <button type="button" class="chip" data-cat="ai" aria-pressed="false" data-i18n="feat.fAi">7 việc AI làm giúp bạn</button>
+          <button type="button" class="chip" data-cat="capture" aria-pressed="false" data-i18n="feat.fCap">Ảnh &amp; Video minh hoạ</button>
+          <button type="button" class="chip" data-cat="dashboard" aria-pressed="false" data-i18n="feat.fDash">Bảng điều khiển</button>
+        </div>
+      </div>
+
+      <!-- 1. 7 Everyday Ways AI Helps You -->
+      <div class="feat-block" id="feat-ai" data-cat="ai">
+        <div class="feat-block-head">
+          <h2><span data-icon="sparkles" data-icon-size="20"></span><span data-i18n="feat.skillsTitle"></span></h2>
+          <span style="color:var(--muted); font-size:13px;" data-i18n="feat.copyHint"></span>
+        </div>
+
+        <div class="skills-bento">
+          <article class="skill-card is-wide">
+            <div class="skill-top"><strong style="font-size:16px;" data-i18n="feat.skCalcName"></strong><span class="skill-cmd">/fx-calc</span></div>
+            <p class="skill-desc" data-i18n="feat.skCalcDesc"></p>
+            <button type="button" class="prompt-btn"><span data-prompt-text data-i18n="feat.skCalcPrompt"></span><span data-icon="copy" data-icon-size="14"></span></button>
+          </article>
+          <article class="skill-card is-wide">
+            <div class="skill-top"><strong style="font-size:16px;" data-i18n="feat.skCapName"></strong><span class="skill-cmd">/fx-capture</span></div>
+            <p class="skill-desc" data-i18n="feat.skCapDesc"></p>
+            <button type="button" class="prompt-btn"><span data-prompt-text data-i18n="feat.skCapPrompt"></span><span data-icon="copy" data-icon-size="14"></span></button>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><strong style="font-size:15.5px;" data-i18n="feat.skKeyName"></strong><span class="skill-cmd">/fx-keylog</span></div>
+            <p class="skill-desc" data-i18n="feat.skKeyDesc"></p>
+            <button type="button" class="prompt-btn"><span data-prompt-text data-i18n="feat.skKeyPrompt"></span><span data-icon="copy" data-icon-size="14"></span></button>
+          </article>
+          <article class="skill-card">
+            <div class="skill-top"><strong style="font-size:15.5px;" data-i18n="feat.skHeadName"></strong><span class="skill-cmd">/fx-headless</span></div>
+            <p class="skill-desc" data-i18n="feat.skHeadDesc"></p>
+            <button type="button" class="prompt-btn"><span data-prompt-text data-i18n="feat.skHeadPrompt"></span><span data-icon="copy" data-icon-size="14"></span></button>
+          </article>
+          <article class="skill-card">
+            <div class="skill-top"><strong style="font-size:15.5px;" data-i18n="feat.skDashName"></strong><span class="skill-cmd">/fx-dashboard</span></div>
+            <p class="skill-desc" data-i18n="feat.skDashDesc"></p>
+            <button type="button" class="prompt-btn"><span data-prompt-text data-i18n="feat.skDashPrompt"></span><span data-icon="copy" data-icon-size="14"></span></button>
+          </article>
+
+          <article class="skill-card is-wide">
+            <div class="skill-top"><strong style="font-size:15.5px;" data-i18n="feat.skSetName"></strong><span class="skill-cmd">/fx-setting</span></div>
+            <p class="skill-desc" data-i18n="feat.skSetDesc"></p>
+            <button type="button" class="prompt-btn"><span data-prompt-text data-i18n="feat.skSetPrompt"></span><span data-icon="copy" data-icon-size="14"></span></button>
+          </article>
+          <article class="skill-card is-wide">
+            <div class="skill-top"><strong style="font-size:15.5px;" data-i18n="feat.skSetupName"></strong><span class="skill-cmd">/fx-setup</span></div>
+            <p class="skill-desc" data-i18n="feat.skSetupDesc"></p>
+            <button type="button" class="prompt-btn"><span data-prompt-text data-i18n="feat.skSetupPrompt"></span><span data-icon="copy" data-icon-size="14"></span></button>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2. Visual Outputs & Background Mode -->
+      <div class="feat-block" id="feat-capture" data-cat="capture">
+        <div class="feat-block-head">
+          <h2><span data-icon="film" data-icon-size="20"></span><span data-i18n="feat.capTitle"></span></h2>
+        </div>
+
+        <div class="media-trio">
+          <article class="media-card">
+            <div class="media-thumb" data-zoom-src="assets/demo-quadratic.gif" data-zoom-title="#c1-h">
+              <img src="assets/demo-quadratic.gif" alt="Whole calculator GIF" loading="lazy">
+            </div>
+            <h3 id="c1-h" data-i18n="feat.cap1T"></h3>
+            <p data-i18n="feat.cap1D"></p>
+          </article>
+          <article class="media-card">
+            <div class="media-thumb" data-zoom-src="assets/demo-quadratic-lcd.gif" data-zoom-title="#c2-h">
+              <img src="assets/demo-quadratic-lcd.gif" alt="Screen animation GIF" loading="lazy">
+            </div>
+            <h3 id="c2-h" data-i18n="feat.cap2T"></h3>
+            <p data-i18n="feat.cap2D"></p>
+          </article>
+          <article class="media-card">
+            <div class="media-thumb" data-zoom-src="assets/demo-quadratic-keylog.jpg" data-zoom-title="#c3-h">
+              <img src="assets/demo-quadratic-keylog.jpg" alt="Step-by-step picture for Word" loading="lazy">
+            </div>
+            <h3 id="c3-h" data-i18n="feat.cap3T"></h3>
+            <p data-i18n="feat.cap3D"></p>
+          </article>
+        </div>
+
+        <article class="card render-banner">
+          <div class="render-face-thumb" data-zoom-src="assets/calculator-face.svg" data-zoom-title="#ren-h">
+            <img src="assets/calculator-face.svg" alt="fxMation calculator artwork" loading="lazy">
+          </div>
+          <div>
+            <h3 id="ren-h" data-i18n="feat.renderT"></h3>
+            <p data-i18n="feat.renderD"></p>
+            <img class="icons-strip" src="assets/icons-preview.png" alt="Calculator status icons" loading="lazy">
+            <div class="callout" style="margin-top:12px;" data-i18n="feat.headlessNote"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3. Browser Dashboard -->
+      <div class="feat-block" id="feat-dashboard" data-cat="dashboard">
+        <div class="feat-block-head">
+          <h2><span data-icon="calculator" data-icon-size="20"></span><span data-i18n="feat.dashTitle"></span></h2>
+          <div class="seg-control" id="dash-view-seg" role="group" aria-label="Dashboard screenshot">
+            <button type="button" class="seg-btn" data-view="control" aria-pressed="true" data-i18n="feat.dashCtrl"></button>
+            <button type="button" class="seg-btn" data-view="gallery" aria-pressed="false" data-i18n="feat.dashGal"></button>
+          </div>
+        </div>
+
+        <div class="browser-window">
+          <div class="browser-chrome">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="browser-url">fxMation Dashboard</span>
+            <span style="color:var(--case-muted); font-size:12.5px;" data-i18n="feat.dashSub"></span>
+          </div>
+          <div class="browser-viewport" id="dash-shot-stage" role="button" tabindex="0">
+            <img id="dash-shot-img" src="assets/dashboard-control-vi.png" alt="fxMation Dashboard" loading="lazy">
+            <span class="zoom-badge">
+              <span data-icon="zoomIn" data-icon-size="13"></span>
+              <span data-i18n="common.zoom">Phóng to</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="dash-pillars">
+          <div class="dash-pillar">
+            <h3><span data-icon="calculator" data-icon-size="15"></span><span data-i18n="feat.dt1T"></span></h3>
+            <p data-i18n="feat.dt1D"></p>
+          </div>
+          <div class="dash-pillar">
+            <h3><span data-icon="images" data-icon-size="15"></span><span data-i18n="feat.dt2T"></span></h3>
+            <p data-i18n="feat.dt2D"></p>
+          </div>
+          <div class="dash-pillar">
+            <h3><span data-icon="sparkles" data-icon-size="15"></span><span data-i18n="feat.dt3T"></span></h3>
+            <p data-i18n="feat.dt3D"></p>
+          </div>
+          <div class="dash-pillar">
+            <h3><span data-icon="sliders" data-icon-size="15"></span><span data-i18n="feat.dt4T"></span></h3>
+            <p data-i18n="feat.dt4D"></p>
+          </div>
+          <div class="dash-pillar">
+            <h3><span data-icon="shield" data-icon-size="15"></span><span data-i18n="feat.dt5T"></span></h3>
+            <p data-i18n="feat.dt5D"></p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="page-pager" aria-label="Page navigation">
+        <a class="pager-link" href="index.html">
+          <span class="pager-meta" data-i18n="pager.prev">Trang trước</span>
+          <span class="pager-title">← <span data-i18n="nav.intro">Giới thiệu</span></span>
+        </a>
+        <a class="pager-link is-next" href="features-font.html">
+          <span class="pager-meta" data-i18n="part.p2Kicker">PHẦN 2 · BỘ FONT ĐỘC LẬP</span>
+          <span class="pager-title"><span data-i18n="part.p2Title">Bộ font nút bấm fxMation Keys</span> <span data-icon="arrowRight" data-icon-size="15"></span></span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" alt="fxMation" width="138" height="24">
+      <p data-i18n="footer.desc"></p>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+        <a href="features.html" data-i18n="part.p1Title">Plugin</a>
+        <a href="features-font.html" data-i18n="part.p2Title">Font</a>
+        <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+        <a href="fonts/OFL.txt" target="_blank" rel="noopener noreferrer" data-i18n="footer.ofl">Giấy phép Font (OFL)</a>
+        <a href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="footer-lic" data-i18n="footer.lic"></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-head">
+    <h3 id="lb-title">fxMation</h3>
+    <button type="button" class="btn btn-sm" id="lb-close">
+      <span data-icon="close" data-icon-size="14"></span>
+      <span data-i18n="common.close">Đóng</span>
+    </button>
+  </div>
+  <div class="lb-media"><img id="lb-img" alt=""></div>
+  <p class="lb-caption" id="lb-caption"></p>
+</dialog>
+
+<script src="scripts/icons.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/site.js"></script>
+</body>
+</html>

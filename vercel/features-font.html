@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Phần 2: Bộ font nút bấm fxMation Keys — Gõ chữ thường thành hình phím máy tính đẹp ngay trong Word và PowerPoint, kèm 121 ảnh phím rời.">
+<title>fxMation — Bộ font nút bấm fxMation Keys</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="scripts/theme.js"></script>
+<link rel="stylesheet" href="styles/site.css">
+</head>
+<body data-page="features-font">
+<a class="skip-link" href="#main" data-i18n="app.skip">Chuyển tới nội dung</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="fxMation" width="150" height="26">
+      <span class="brand-lcd-tag">v.0.12.23</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+      <a href="features.html" class="is-active" aria-current="page" data-i18n="nav.features">Tính năng</a>
+      <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="hdr-btn" id="btn-theme">
+        <span id="theme-icon" data-icon="moon" data-icon-size="16"></span>
+      </button>
+      <button type="button" class="hdr-btn" id="btn-lang">
+        <span data-icon="globe" data-icon-size="15"></span>
+        <span id="lang-code">EN</span>
+      </button>
+      <a class="hdr-btn hdr-btn-accent" href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">
+        <span data-icon="github" data-icon-size="15"></span>
+        <span class="hdr-gh-text" data-i18n="nav.github">GitHub</span>
+      </a>
+      <button type="button" class="hdr-btn menu-toggle" id="btn-menu" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria="nav.menu">
+        <svg class="fx-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile navigation">
+  <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+  <a href="features.html" class="is-active" aria-current="page" data-i18n="nav.features">Tính năng</a>
+  <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+</nav>
+
+<main id="main">
+  <section class="page-section">
+    <div class="container">
+      <!-- Dedicated 2-Part Switcher -->
+      <nav class="part-switcher" aria-label="Switch between Plugin and Font features">
+        <a class="part-tab is-plugin-tab" href="features.html">
+          <div class="part-tab-left">
+            <span class="part-tab-kicker" data-i18n="part.p1Kicker">PHẦN 1 · PLUGIN CHO AI</span>
+            <span class="part-tab-title" data-i18n="part.p1Title">Plugin AI bấm máy &amp; Bảng điều khiển</span>
+            <span class="part-tab-sub" data-i18n="part.p1FeatSub"></span>
+          </div>
+          <span class="part-tab-badge" data-i18n="part.badgeOpen">Xem phần này →</span>
+        </a>
+        <a class="part-tab is-font-tab is-active" href="features-font.html" aria-current="page">
+          <div class="part-tab-left">
+            <span class="part-tab-kicker" data-i18n="part.p2Kicker">PHẦN 2 · BỘ FONT ĐỘC LẬP</span>
+            <span class="part-tab-title" data-i18n="part.p2Title">Bộ font nút bấm fxMation Keys</span>
+            <span class="part-tab-sub" data-i18n="part.p2FeatSub"></span>
+          </div>
+          <span class="part-tab-badge" data-i18n="part.badgeActive">Đang xem</span>
+        </a>
+      </nav>
+
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow is-font" data-i18n="featFont.eyebrow">Phần 2 · Bộ font độc lập</span>
+          <h1 class="page-title" data-i18n="featFont.title">Gõ chữ thường, hiện ngay hình nút bấm máy tính</h1>
+          <p data-i18n="featFont.sub"></p>
+        </div>
+        <a class="btn btn-ok" href="guide-font.html">
+          <span data-icon="book" data-icon-size="16"></span>
+          <span data-i18n="intro.p2BtnGuide">Cài cho Word</span>
+        </a>
+      </div>
+
+      <!-- Interactive fxMation Keys Playground -->
+      <article class="font-studio" id="feat-fonts">
+        <div class="feat-block-head" style="margin-bottom:0;">
+          <h2><span data-icon="keyboard" data-icon-size="20"></span><span data-i18n="feat.fontsTitle"></span></h2>
+        </div>
+        <p style="margin:0; color:var(--ink-2);" data-i18n="feat.fontsSub"></p>
+
+        <div class="studio-split">
+          <div class="studio-controls">
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="pg-input" class="mono" style="flex:1; min-width:0;" value="x^2-4x+3=a0SOLVE=" spellcheck="false" autocomplete="off" aria-label="Key sequence input">
+              <button type="button" class="btn btn-sm" id="pg-clear" data-i18n="feat.pgClear">Xoá hết</button>
+              <button type="button" class="btn btn-sm" id="pg-reset" data-i18n="feat.pgReset">Mẫu mặc định</button>
+            </div>
+
+            <div class="chips">
+              <button type="button" class="chip" data-pg-preset="x^2-4x+3=a0SOLVE=" data-i18n="feat.pgPreset1"></button>
+              <button type="button" class="chip" data-pg-preset="int(x^2,0,3)=" data-i18n="feat.pgPreset2"></button>
+              <button type="button" class="chip" data-pg-preset="MENU2(1+2i)(3-i)=" data-i18n="feat.pgPreset3"></button>
+              <button type="button" class="chip" data-pg-preset="AC sin(pi/6)+sqrt(2)=" data-i18n="feat.pgPreset4"></button>
+            </div>
+
+            <span style="font-size:12px; color:var(--muted); font-weight:600;" data-i18n="feat.pgKeypadHint">Hoặc bấm nhanh phím mẫu:</span>
+            <div class="studio-keypad" id="pg-keypad">
+              <button type="button" class="vkey is-shift" data-vkey="SHIFT">SHIFT</button>
+              <button type="button" class="vkey is-alpha" data-vkey="ALPHA">ALPHA</button>
+              <button type="button" class="vkey" data-vkey="MENU">MENU</button>
+              <button type="button" class="vkey" data-vkey="AC">AC</button>
+              <button type="button" class="vkey" data-vkey="sin">sin</button>
+              <button type="button" class="vkey" data-vkey="cos">cos</button>
+              <button type="button" class="vkey" data-vkey="sqrt">sqrt</button>
+              <button type="button" class="vkey" data-vkey="x^2">x^2</button>
+              <button type="button" class="vkey" data-vkey="int">int</button>
+              <button type="button" class="vkey" data-vkey="d/dx">d/dx</button>
+              <button type="button" class="vkey is-shift" data-vkey="pi">pi</button>
+              <button type="button" class="vkey is-shift" data-vkey="SOLVE">SOLVE</button>
+              <button type="button" class="vkey is-eq" data-vkey="=">=</button>
+            </div>
+          </div>
+
+          <div class="studio-preview">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <select id="pg-style" aria-label="Font style">
+                <option value="auto" data-i18n="feat.pgAuto"></option>
+                <option value="color" data-i18n="feat.pgColor"></option>
+                <option value="dark" data-i18n="feat.pgDark"></option>
+                <option value="mono" data-i18n="feat.pgMono"></option>
+              </select>
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted);">
+                <span data-i18n="feat.pgSize"></span>
+                <input type="range" id="pg-size" min="24" max="54" step="2" value="40" style="width:92px;">
+                <span class="mono" id="pg-size-val">40px</span>
+              </label>
+            </div>
+            <div class="pg-stage" id="pg-stage" data-style="auto" aria-live="polite">x^2-4x+3=a0SOLVE=</div>
+          </div>
+        </div>
+
+        <div class="font-styles-grid">
+          <div class="font-style-box">
+            <h3 data-i18n="feat.fMonoT"></h3>
+            <div class="font-sample is-mono">SHIFT sin x^2 sqrt AC =</div>
+            <p data-i18n="feat.fMonoD"></p>
+          </div>
+          <div class="font-style-box">
+            <h3 data-i18n="feat.fColorT"></h3>
+            <div class="font-sample is-color">SHIFT sin x^2 sqrt AC =</div>
+            <p data-i18n="feat.fColorD"></p>
+          </div>
+          <div class="font-style-box">
+            <h3 data-i18n="feat.fDarkT"></h3>
+            <div class="font-sample is-dark">SHIFT sin x^2 sqrt AC =</div>
+            <p data-i18n="feat.fDarkD"></p>
+          </div>
+        </div>
+
+        <div class="media-duo">
+          <article class="media-card">
+            <div class="media-thumb" data-zoom-src="assets/demo-fonts-typing.gif" data-zoom-title="#fm1-h">
+              <img src="assets/demo-fonts-typing.gif" alt="Live typing in 3 fonts" loading="lazy">
+            </div>
+            <h3 id="fm1-h" data-i18n="feat.fm1"></h3>
+          </article>
+          <article class="media-card">
+            <div class="media-thumb" data-zoom-src="assets/fonts-preview.png" data-zoom-title="#fm2-h">
+              <img src="assets/fonts-preview.png" alt="fxMation Keys preview" loading="lazy">
+            </div>
+            <h3 id="fm2-h" data-i18n="feat.fm2"></h3>
+          </article>
+        </div>
+      </article>
+
+      <!-- Standalone Images -->
+      <article class="card" style="margin-top:20px;">
+        <h2 data-i18n="featFont.assetsTitle">Có sẵn cả 121 ảnh nút bấm rời</h2>
+        <p style="margin-bottom:16px;" data-i18n="featFont.assetsDesc"></p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-sm btn-ok" href="https://github.com/Vyhettien/fxMation/tree/main/keycaps/img" target="_blank" rel="noopener noreferrer">
+            <span data-icon="external" data-icon-size="14"></span>
+            <span data-i18n="featFont.assetsBtn">Xem 121 ảnh phím trên GitHub</span>
+          </a>
+          <a class="btn btn-sm" href="fonts/OFL.txt" target="_blank" rel="noopener noreferrer">
+            <span data-icon="book" data-icon-size="14"></span>
+            <span data-i18n="featFont.oflBtn">Xem giấy phép sử dụng font</span>
+          </a>
+        </div>
+      </article>
+
+      <nav class="page-pager" aria-label="Page navigation">
+        <a class="pager-link" href="features.html">
+          <span class="pager-meta" data-i18n="part.p1Kicker">PHẦN 1 · PLUGIN CHO AI</span>
+          <span class="pager-title">← <span data-i18n="part.p1Title">Plugin AI bấm máy</span></span>
+        </a>
+        <a class="pager-link is-next" href="guide-font.html">
+          <span class="pager-meta" data-i18n="pager.next">Tiếp theo</span>
+          <span class="pager-title"><span data-i18n="intro.p2BtnGuide">Cách dùng trong Word</span> <span data-icon="arrowRight" data-icon-size="15"></span></span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" alt="fxMation" width="138" height="24">
+      <p data-i18n="footer.desc"></p>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+        <a href="features.html" data-i18n="part.p1Title">Plugin</a>
+        <a href="features-font.html" data-i18n="part.p2Title">Font</a>
+        <a href="guide-font.html" data-i18n="nav.guide">Hướng dẫn</a>
+        <a href="fonts/OFL.txt" target="_blank" rel="noopener noreferrer" data-i18n="footer.ofl">Giấy phép Font (OFL)</a>
+        <a href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="footer-lic" data-i18n="footer.lic"></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-head">
+    <h3 id="lb-title">fxMation</h3>
+    <button type="button" class="btn btn-sm" id="lb-close">
+      <span data-icon="close" data-icon-size="14"></span>
+      <span data-i18n="common.close">Đóng</span>
+    </button>
+  </div>
+  <div class="lb-media"><img id="lb-img" alt=""></div>
+  <p class="lb-caption" id="lb-caption"></p>
+</dialog>
+
+<script src="scripts/icons.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/site.js"></script>
+</body>
+</html>

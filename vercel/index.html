@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="fxMation — Nhờ AI bấm máy tính fx-580VN X, quay ảnh động/video hướng dẫn và gõ nút bấm đẹp ngay trong Word, PowerPoint.">
+<title>fxMation — Trợ lý AI bấm máy tính &amp; Bộ font nút bấm</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="scripts/theme.js"></script>
+<link rel="stylesheet" href="styles/site.css">
+</head>
+<body data-page="intro">
+<a class="skip-link" href="#main" data-i18n="app.skip">Chuyển tới nội dung</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="fxMation" width="150" height="26">
+      <span class="brand-lcd-tag">v.0.12.23</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="index.html" class="is-active" aria-current="page" data-i18n="nav.intro">Giới thiệu</a>
+      <a href="features.html" data-i18n="nav.features">Tính năng</a>
+      <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="hdr-btn" id="btn-theme">
+        <span id="theme-icon" data-icon="moon" data-icon-size="16"></span>
+      </button>
+      <button type="button" class="hdr-btn" id="btn-lang">
+        <span data-icon="globe" data-icon-size="15"></span>
+        <span id="lang-code">EN</span>
+      </button>
+      <a class="hdr-btn hdr-btn-accent" href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">
+        <span data-icon="github" data-icon-size="15"></span>
+        <span class="hdr-gh-text" data-i18n="nav.github">GitHub</span>
+      </a>
+      <button type="button" class="hdr-btn menu-toggle" id="btn-menu" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria="nav.menu">
+        <svg class="fx-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile navigation">
+  <a href="index.html" class="is-active" aria-current="page" data-i18n="nav.intro">Giới thiệu</a>
+  <a href="features.html" data-i18n="nav.features">Tính năng</a>
+  <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+</nav>
+
+<main id="main">
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">
+            <span data-i18n="hero.title1">Nhờ AI bấm máy </span><em data-i18n="hero.titleEm">fx-580VN X</em><span data-i18n="hero.title2"> và gõ nút bấm đẹp ngay trong Word</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero.lead"></p>
+
+          <div class="hero-keycap-ribbon">
+            <span class="ribbon-label" data-i18n="hero.ribbonLbl">Gõ chữ, hiện phím</span>
+            <span class="ribbon-keys" aria-label="x^2-4x+3=a0SOLVE=">x^2-4x+3=a0SOLVE=</span>
+            <a class="ribbon-try" href="features-font.html" data-i18n="hero.ribbonTry">Tự gõ thử →</a>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="guide.html">
+              <span data-icon="download" data-icon-size="16"></span>
+              <span data-i18n="hero.ctaGuide">Xem hướng dẫn cài đặt</span>
+            </a>
+            <a class="btn" href="features.html">
+              <span data-icon="sparkles" data-icon-size="16"></span>
+              <span data-i18n="hero.ctaFeatures">Khám phá tính năng</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-tile is-lcd">
+              <div class="metric-num">7</div>
+              <div class="metric-lbl" data-i18n="hero.m1">Cách nhờ AI làm việc</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-num">121</div>
+              <div class="metric-lbl" data-i18n="hero.m2">Nút phím bấm đầy đủ</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-num">3</div>
+              <div class="metric-lbl" data-i18n="hero.m3">Kiểu font Word &amp; Slide</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-num">100%</div>
+              <div class="metric-lbl" data-i18n="hero.m4">Miễn phí &amp; mở</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Showcase Frame -->
+        <div class="instrument-stage">
+          <div class="inst-bar">
+            <div class="inst-tabs" id="showcase-seg" role="group" aria-label="Demo switcher">
+              <button type="button" class="inst-tab" data-sc="device" aria-pressed="true" data-i18n="hero.scDevice">Cả máy tính</button>
+              <button type="button" class="inst-tab" data-sc="lcd" aria-pressed="false" data-i18n="hero.scLcd">Màn hình</button>
+              <button type="button" class="inst-tab" data-sc="keylog" aria-pressed="false" data-i18n="hero.scKeylog">Ảnh chèn Word</button>
+              <button type="button" class="inst-tab" data-sc="dashboard" aria-pressed="false" data-i18n="hero.scDash">Bảng điều khiển</button>
+            </div>
+          </div>
+
+          <div class="inst-screen" id="showcase-stage" role="button" tabindex="0">
+            <img id="showcase-img" src="assets/demo-quadratic.gif" alt="fxMation demo">
+            <span class="zoom-badge">
+              <span data-icon="zoomIn" data-icon-size="13"></span>
+              <span data-i18n="common.zoom">Phóng to</span>
+            </span>
+          </div>
+
+          <div class="inst-foot">
+            <p class="inst-caption" id="showcase-caption" data-i18n="hero.scDeviceCap"></p>
+            <span class="inst-spec" id="showcase-spec" data-i18n="hero.scDeviceSpec">Ảnh động cả máy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-contrast Dual Showcase: Plugin vs Font -->
+      <div class="dual-showcase">
+        <article class="dual-card is-plugin">
+          <span class="dual-kicker"><span data-icon="sparkles" data-icon-size="14"></span><span data-i18n="intro.p1Kicker"></span></span>
+          <h2 data-i18n="intro.p1Title"></h2>
+          <p data-i18n="intro.p1Desc"></p>
+          <div class="dual-visual" style="font-family:var(--font-text); font-size:13.5px;">
+            <span style="color:#F0A23B; font-weight:700;" data-i18n="intro.p1ChatUser"></span>
+            <span data-i18n="intro.p1ChatPrompt"></span><br>
+            <span style="color:#C9D3C0;" data-i18n="intro.p1ChatAi"></span>
+          </div>
+          <ul class="dual-list">
+            <li data-i18n="intro.p1B1"></li>
+            <li data-i18n="intro.p1B2"></li>
+            <li data-i18n="intro.p1B3"></li>
+          </ul>
+          <div class="dual-actions">
+            <a class="btn btn-sm btn-primary" href="features.html">
+              <span data-icon="sparkles" data-icon-size="14"></span>
+              <span data-i18n="intro.p1BtnFeat">Xem tính năng Plugin</span>
+            </a>
+            <a class="btn btn-sm" href="guide.html">
+              <span data-icon="download" data-icon-size="14"></span>
+              <span data-i18n="intro.p1BtnGuide">Cách cài Plugin</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="dual-card is-font">
+          <span class="dual-kicker"><span data-icon="keyboard" data-icon-size="14"></span><span data-i18n="intro.p2Kicker"></span></span>
+          <h2 data-i18n="intro.p2Title"></h2>
+          <p data-i18n="intro.p2Desc"></p>
+          <div class="dual-visual" aria-label="SHIFT sin pi sqrt AC =">SHIFT sin pi sqrt AC =</div>
+          <ul class="dual-list">
+            <li data-i18n="intro.p2B1"></li>
+            <li data-i18n="intro.p2B2"></li>
+            <li data-i18n="intro.p2B3"></li>
+          </ul>
+          <div class="dual-actions">
+            <a class="btn btn-sm btn-ok" href="features-font.html">
+              <span data-icon="keyboard" data-icon-size="14"></span>
+              <span data-i18n="intro.p2BtnFeat">Thử bộ font ngay</span>
+            </a>
+            <a class="btn btn-sm" href="guide-font.html">
+              <span data-icon="book" data-icon-size="14"></span>
+              <span data-i18n="intro.p2BtnGuide">Cách dùng trong Word</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Human-friendly 4 Highlights (replaces technical schematic) -->
+      <article class="schematic-card">
+        <h2 data-i18n="intro.whyTitle">Dùng tự nhiên, không làm phiền công việc của bạn</h2>
+        <p data-i18n="intro.whySub"></p>
+        <div class="schematic-grid">
+          <div class="schem-node">
+            <div class="schem-top"><span class="schem-num">01</span></div>
+            <h3 data-i18n="intro.w1T"></h3>
+            <p data-i18n="intro.w1D"></p>
+          </div>
+          <div class="schem-node">
+            <div class="schem-top"><span class="schem-num">02</span></div>
+            <h3 data-i18n="intro.w2T"></h3>
+            <p data-i18n="intro.w2D"></p>
+          </div>
+          <div class="schem-node">
+            <div class="schem-top"><span class="schem-num">03</span></div>
+            <h3 data-i18n="intro.w3T"></h3>
+            <p data-i18n="intro.w3D"></p>
+          </div>
+          <div class="schem-node">
+            <div class="schem-top"><span class="schem-num">04</span></div>
+            <h3 data-i18n="intro.w4T"></h3>
+            <p data-i18n="intro.w4D"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comparison Matrix -->
+      <article class="card">
+        <h2 data-i18n="intro.cmpTitle">Bạn nên chọn phần nào?</h2>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th style="width:18%;" data-i18n="intro.cmpColItem"></th>
+                <th style="width:41%;" data-i18n="intro.cmpColP1"></th>
+                <th style="width:41%;" data-i18n="intro.cmpColP2"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="intro.cmpR1"></strong></td>
+                <td data-i18n="intro.cmpR1P1"></td>
+                <td data-i18n="intro.cmpR1P2"></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="intro.cmpR2"></strong></td>
+                <td data-i18n="intro.cmpR2P1"></td>
+                <td data-i18n="intro.cmpR2P2"></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="intro.cmpR3"></strong></td>
+                <td data-i18n="intro.cmpR3P1"></td>
+                <td data-i18n="intro.cmpR3P2"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="callout is-warn" data-i18n="intro.disclaimer"></div>
+
+      <nav class="page-pager" aria-label="Page navigation">
+        <span></span>
+        <a class="pager-link is-next" href="features.html">
+          <span class="pager-meta" data-i18n="pager.next">Tiếp theo</span>
+          <span class="pager-title"><span data-i18n="nav.features">Tính năng</span> <span data-icon="arrowRight" data-icon-size="15"></span></span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" alt="fxMation" width="138" height="24">
+      <p data-i18n="footer.desc"></p>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="nav.intro">Giới thiệu</a>
+        <a href="features.html" data-i18n="part.p1Title">Plugin</a>
+        <a href="features-font.html" data-i18n="part.p2Title">Font</a>
+        <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
+        <a href="fonts/OFL.txt" target="_blank" rel="noopener noreferrer" data-i18n="footer.ofl">Giấy phép Font (OFL)</a>
+        <a href="https://github.com/Vyhettien/fxMation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="footer-lic" data-i18n="footer.lic"></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-head">
+    <h3 id="lb-title">fxMation</h3>
+    <button type="button" class="btn btn-sm" id="lb-close">
+      <span data-icon="close" data-icon-size="14"></span>
+      <span data-i18n="common.close">Đóng</span>
+    </button>
+  </div>
+  <div class="lb-media"><img id="lb-img" alt=""></div>
+  <p class="lb-caption" id="lb-caption"></p>
+</dialog>
+
+<script src="scripts/icons.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/site.js"></script>
+</body>
+</html>
