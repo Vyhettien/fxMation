@@ -1,0 +1,50 @@
+# Environment & secrets
+.env
+.env.*
+*.log
+
+# Office temp & lock files
+~$*.doc*
+~$*.xls*
+~$*.ppt*
+*.tmp
+
+# Archives & compressed data
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDEs & editors
+.vscode/
+.idea/
+
+# Development & local debug artifacts
+.test
+.playwright-mcp/
+captures/
+docs/superpowers/
+
+# Private proxy plugin (local only — never commit to public repo)
+plugins/fxmation-proxy/
+plugins/fxMation-proxy/
+
+# Compiled C++ binaries & build outputs
+plugins/fxMation/bin/
+plugins/fxMation/dashboard/fxMationDashboard.exe
+plugins/fxMation/dashboard/fxMationDashboard.exe.old
+plugins/fxMation/src/mcp/*/build/
+dev-tests/build/
+dev-tests/proxy/
+plugins/fxMation/src/render/**/*.exe

@@ -1,0 +1,13 @@
+{
+  "name": "fxmation-marketplace",
+  "owner": {
+    "name": "Vyhettien"
+  },
+  "plugins": [
+    {
+      "name": "fxmation",
+      "source": "./plugins/fxMation",
+      "description": "Open-source MCP server, skills, per-mode AI guides, and keycap font family (SIL OFL 1.1) for automating and documenting calculator workflows."
+    }
+  ]
+}
