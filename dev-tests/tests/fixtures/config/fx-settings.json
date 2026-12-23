@@ -1,0 +1,41 @@
+{
+  "$comment": "fxMation settings. Read by fxMation-mcp at start (restart it after an edit) and served to the AI as fxmation://config. Field reference: config/README.md. Keys starting with $ are notes and are ignored.",
+
+  "$captures_dir": "Folder for PNG/GIF/MP4/JPG. Empty = default: FX_CAPTURES, else Documents\\fxMation\\captures. %VAR% allowed, e.g. %USERPROFILE%\\Pictures\\fxMation; a relative path starts at this plugin folder.",
+  "captures_dir": "",
+
+  "language": {
+    "$calculator_menu": "Menu language set on the Emulator (SETUP page 4): en | vi. The AI reads screens in this language.",
+    "calculator_menu": "vi",
+    "$captions": "Language of the text the AI writes on pictures (key log titles): en | vi.",
+    "captions": "vi"
+  },
+
+  "setup": {
+    "$enforce": "true: before solving, the AI checks the status line and sets every item below that differs.",
+    "enforce": true,
+    "$restore": "true: when done, the AI puts the calculator back to the state it found at the start.",
+    "restore": true,
+    "input_output": "MathI/MathO",
+    "angle_unit": "Degree",
+    "number_format": "Norm 1",
+    "engineer_symbol": "Off",
+    "fraction_result": "d/c",
+    "complex": "a+bi",
+    "statistics_frequency": "Off",
+    "equation_complex_roots": "On",
+    "table": "f(x),g(x)",
+    "recurring_decimal": "On",
+    "decimal_mark": "Dot",
+    "digit_separator": "Off"
+  },
+
+  "recall": {
+    "$clear_before": "true: clear all variables (SHIFT 9 2 =) before each problem.",
+    "clear_before": false,
+    "$report": "true: after solving, open RECALL (SHIFT STO) and report the variables used.",
+    "report": false,
+    "$preset": "Values stored before each problem, e.g. {\"A\": 9.8}. Variables: A B C D E F x y z M.",
+    "preset": {}
+  }
+}

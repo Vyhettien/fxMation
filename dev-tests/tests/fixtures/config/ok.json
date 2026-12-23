@@ -1,0 +1,8 @@
+{
+  "$comment": "Test settings: every kind of value.",
+  // a comment line: allowed
+  "captures_dir": "caps-out",
+  "language": { "captions": "en" },
+  "setup": { "angle_unit": "Radian", "complex": "r∠θ", "number_format": "Fix 3" },
+  "recall": { "clear_before": true, "preset": { "A": 9.8, "z": -1 } }
+}
