@@ -1,0 +1,274 @@
+/* fxMation dashboard page kit (kit.js): toasts, busy buttons, command palette, activity log drawer and the
+   collapsed sidebar rail. Only uses the custom properties of app.css, so it follows both themes. */
+
+:root {
+  --fx-ok: #2E7D4F;        /* accent of a success toast / log line (3:1+ on --panel) */
+  --fx-log-h: 0px;         /* height the log drawer takes at the bottom of the window */
+  --fx-rail-w: 68px;       /* sidebar width when collapsed */
+}
+html[data-theme="dark"] { --fx-ok: #5FBF86; }
+html.fx-log-mounted { --fx-log-h: 40px; }
+html.fx-log-open { --fx-log-h: 280px; }
+
+.fx-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Toasts --------------------------------------------------------------------------------------- */
+.fx-toasts {
+  position: fixed;
+  right: var(--sp-4);
+  bottom: calc(var(--fx-log-h) + var(--sp-4));
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  width: min(380px, calc(100vw - 2 * var(--sp-4)));
+  pointer-events: none;
+}
+.fx-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--equals-ink);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: fx-toast-in 160ms ease-out;
+}
+.fx-toast.fx-leave { opacity: 0; transform: translateY(6px); transition: opacity 150ms ease, transform 150ms ease; }
+.fx-toast-ok { border-left-color: var(--fx-ok); }
+.fx-toast-bad { border-left-color: var(--alpha-ink); }
+.fx-toast-glyph {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--equals-ink);
+  color: var(--panel);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.fx-toast-ok .fx-toast-glyph { background: var(--fx-ok); }
+.fx-toast-bad .fx-toast-glyph { background: var(--alpha-ink); }
+.fx-toast-text { min-width: 0; overflow-wrap: anywhere; }
+@keyframes fx-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---- Busy button ---------------------------------------------------------------------------------- */
+.fx-spinner {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: fx-spin 700ms linear infinite;
+}
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+.fx-busy { cursor: progress; }
+.fx-busy:disabled { opacity: 0.75; cursor: progress; }
+
+/* ---- Command palette ------------------------------------------------------------------------------ */
+.fx-palette {
+  width: min(560px, calc(100vw - 2 * var(--sp-4)));
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink);
+  overflow: hidden;
+}
+.fx-palette::backdrop { background: var(--scrim); }
+.fx-pal-input {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 15px;
+}
+.fx-pal-input:focus-visible { outline: 2px solid var(--equals); outline-offset: -2px; }
+.fx-pal-list { max-height: min(52vh, 420px); margin: 0; padding: var(--sp-1); overflow-y: auto; list-style: none; }
+.fx-pal-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 8px 12px;
+  border-radius: var(--r-key);
+  color: var(--ink);
+  cursor: pointer;
+}
+.fx-pal-item.fx-active { background: var(--equals); color: var(--on-equals); }
+.fx-pal-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx-pal-hint { flex: none; color: var(--muted); font-size: 12px; }
+.fx-pal-item.fx-active .fx-pal-hint { color: inherit; opacity: 0.85; }
+.fx-pal-group { padding: 8px 12px 2px; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.fx-pal-empty { padding: 16px; color: var(--muted); text-align: center; }
+
+/* ---- Activity log drawer -------------------------------------------------------------------------- */
+.fx-log {
+  position: fixed;
+  left: var(--sidebar-w);
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: 0 -4px 14px rgba(15, 17, 20, 0.12);
+  color: var(--ink);
+}
+.main-area.fx-has-log { padding-bottom: calc(48px + var(--fx-log-h)); }
+.main-area.fx-has-log:has(> .panel-gallery:not([hidden])) { padding-bottom: calc(var(--sp-6) + var(--fx-log-h)); }
+
+.fx-log-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 40px;
+  padding: 6px var(--sp-4);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.fx-log-head:hover { background: var(--keycap-hover); }
+.fx-log-head:focus-visible { outline-offset: -2px; }
+.fx-log-title { flex: none; font-family: var(--font-display); font-size: 14px; font-weight: 600; font-stretch: 87.5%; }
+.fx-log-last { flex: 1; min-width: 0; overflow: hidden; color: var(--muted); font-family: var(--font-mono); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.fx-log-badge {
+  flex: none;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--equals);
+  color: var(--on-equals);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.fx-log-chevron {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-top: 2px solid var(--muted);
+  border-left: 2px solid var(--muted);
+  transform: translateY(2px) rotate(45deg);  /* ^ : open it */
+}
+.fx-log.fx-open .fx-log-chevron { transform: translateY(-2px) rotate(225deg); }  /* v : close it */
+
+.fx-log-body { position: relative; height: 240px; border-top: 1px solid var(--border); }
+.fx-log-tools { position: absolute; top: 6px; right: var(--sp-4); z-index: 1; }
+.fx-log-clear {
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 1px solid var(--keycap-line);
+  border-radius: var(--r-key);
+  background: var(--keycap);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.fx-log-clear:hover:not(:disabled) { background: var(--keycap-hover); color: var(--ink); }
+.fx-log-clear:disabled { opacity: 0.5; cursor: not-allowed; }
+.fx-log-empty { margin: 0; padding: var(--sp-4); color: var(--muted); }
+.fx-log-list { height: 100%; margin: 0; padding: var(--sp-2) var(--sp-4); overflow-y: auto; list-style: none; font-family: var(--font-mono); font-size: 12.5px; }
+.fx-log-row { display: flex; gap: var(--sp-3); padding: 1px 0; line-height: 1.5; }
+.fx-log-time { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fx-log-text { min-width: 0; overflow-wrap: anywhere; }
+.fx-log-ok .fx-log-text { color: var(--fx-ok); }
+.fx-log-bad .fx-log-text { color: var(--alpha-ink); }
+.fx-log-key .fx-log-text { color: var(--equals-ink); font-weight: 600; }
+
+/* ---- Sidebar rail (body.nav-collapsed; wide windows only, the narrow band layout ignores it) ------- */
+@media (min-width: 901px) {
+  body.nav-collapsed { --sidebar-w: var(--fx-rail-w); }
+  body.nav-collapsed .sidebar { align-items: stretch; gap: var(--sp-3); padding-left: var(--sp-2); padding-right: var(--sp-2); overflow-x: hidden; }
+
+  /* Texts stay in the page for screen readers, but leave the layout. */
+  body.nav-collapsed .brand-logo,
+  body.nav-collapsed .brand-sub,
+  body.nav-collapsed .cmdk-trigger-text,
+  body.nav-collapsed .cmdk-kbd,
+  body.nav-collapsed .nav-text,
+  body.nav-collapsed .lcd-label,
+  body.nav-collapsed .lcd-value > span:not(.flag),
+  body.nav-collapsed .case-key-off > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  body.nav-collapsed .brand { min-height: 8px; padding: 0 0 var(--sp-2); }
+  body.nav-collapsed .cmdk-trigger { justify-content: center; padding: 6px 0; }
+
+  body.nav-collapsed .nav-item { position: relative; justify-content: center; gap: 0; padding: 7px 0; }
+  body.nav-collapsed .nav-item[data-tab="settings"] { margin-top: var(--sp-2); }
+  body.nav-collapsed .nav-badge {
+    position: absolute;
+    top: 1px;
+    right: 3px;
+    min-width: 16px;
+    padding: 0 3px;
+    border-radius: 8px;
+    background: var(--case);
+    color: var(--case-ink);
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+  }
+  body.nav-collapsed .nav-item[aria-selected="true"] .nav-badge { background: var(--on-equals); color: var(--equals); }
+
+  /* The LCD keeps only its flags, stacked. */
+  body.nav-collapsed .lcd-strip { align-items: center; gap: 6px; padding: 8px 4px; border-width: 3px; }
+  body.nav-collapsed .lcd-row { justify-content: center; }
+
+  body.nav-collapsed .case-keys { grid-template-columns: minmax(0, 1fr); }
+  body.nav-collapsed .case-key { padding: 4px 0; }
+}
+
+@media (max-width: 900px) {
+  .fx-log { left: 0; }
+}
+
+@media (forced-colors: active) {
+  .fx-toast, .fx-palette, .fx-log { border: 1px solid CanvasText; }
+  .fx-pal-item.fx-active { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .fx-log-badge { border: 1px solid CanvasText; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-toast { animation: none; }
+  .fx-toast.fx-leave { transition: none; }
+  .fx-spinner { animation: none; border-top-color: currentColor; border-right-color: transparent; }
+}

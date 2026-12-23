@@ -1,0 +1,398 @@
+/* fxMation render gallery: the calculator itself is the interface. Every colour is the face's own
+   (src/render/src/face.cpp); the page background is the face's backdrop, so the device's PNG sits
+   on it without a seam. */
+:root {
+  --backdrop: #ADACB0;
+  --rim: #EEECEF;
+  --rim-edge: #8F8D92;
+  --body: #4B4D4C;
+  --ring: #343634;
+  --bezel: #121412;
+  --lcd: #D7E2D5;
+  --ink: #1D2321;
+  --fn-text: #F4F2F4;
+  --num-text: #2C2B2D;
+  --eq-text: #8C6A2C;
+  --yellow: #FFD763;
+  --red: #FF797B;
+  --label: #F2F0F2;
+  --blue: #3E7BF2;
+
+  --type: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+  --s: 1;  /* device scale, set by dashboard.js */
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--backdrop); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--type);
+  font-size: 16px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+button { font: inherit; color: inherit; }
+code { font-family: inherit; font-weight: 600; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---- Desk: device | viewer | catalog --------------------------------------------------------- */
+.desk {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+  padding: 16px 20px 16px 0;
+}
+
+/* ---- The device ------------------------------------------------------------------------------ */
+.device-slot {
+  position: sticky;
+  top: 16px;
+  width: calc(644px * var(--s));
+  height: calc(1250px * var(--s));
+}
+
+.device {
+  position: relative;
+  width: 644px;
+  height: 1250px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+}
+
+.device-base {
+  position: absolute;
+  inset: 0;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Status icons: 2x files at their LCD columns, icon row at y 237. Unlit icons are faint ghosts
+   (a real LCD hides them; here they stay clickable). */
+.lcd-icons {
+  position: absolute;
+  left: 130px;
+  top: 236px;
+  width: 384px;
+  height: 20px;
+}
+
+.lcd-icons button {
+  position: absolute;
+  top: 0;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.lcd-icons img {
+  display: block;
+  height: 20px;
+  image-rendering: pixelated;
+  opacity: .1;
+}
+
+.lcd-icons button:hover img { opacity: .45; }
+.lcd-icons button.lit img { opacity: 1; }
+.lcd-icons button:focus-visible { outline-offset: 1px; }
+
+/* Dot matrix: 192 x 63 dots at 2 px, where the renderer draws them. */
+.lcd-dots {
+  position: absolute;
+  left: 130px;
+  top: 256px;
+  width: 384px;
+  height: 126px;
+  image-rendering: pixelated;
+}
+
+/* Keys: the rendered key PNGs, legends set on top, labels above in the face's inks. */
+.key {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.key .legend {
+  position: relative;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.key:hover > img { filter: brightness(1.12); }
+.key:active > img,
+.key.pressed > img { filter: brightness(.82); transform: translateY(1px); }
+.key:active .legend,
+.key.pressed .legend { transform: translateY(1px); }
+
+.key.blank { cursor: default; }
+.key.blank:hover > img,
+.key.blank:active > img { filter: none; transform: none; }
+
+.key-fn .legend { color: var(--fn-text); font-size: 15px; margin-top: -3px; }
+.key-fn.on .legend { color: var(--yellow); }
+.key-fn.on > img { filter: brightness(1.6); }
+.key-num .legend { color: var(--num-text); font-size: 25px; margin-top: -4px; }
+.key-num.small .legend { font-size: 17px; }
+.key-blue .legend { color: #FFFFFF; }
+.key-eq .legend { color: var(--eq-text); }
+.key-round { border-radius: 50%; }
+.key-round.on { box-shadow: 0 0 0 3px var(--yellow); }
+
+/* The d-pad: one picture, four hit areas. */
+.pad-img {
+  position: absolute;
+  left: 224.5px;
+  top: 468.5px;
+  width: 196px;
+  height: 136px;
+  pointer-events: none;
+}
+
+.pad-hit {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.pad-hit:hover { background: rgba(255, 255, 255, .1); }
+.pad-hit:active,
+.pad-hit.pressed { background: rgba(0, 0, 0, .18); }
+
+.label {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.label.yellow { color: var(--yellow); }
+.label.red { color: var(--red); }
+.label.white { color: var(--label); }
+
+/* ---- Viewer ------------------------------------------------------------------------------------ */
+.viewer {
+  min-width: 0;
+  background: var(--rim);
+  border: 1.5px solid var(--rim-edge);
+  border-radius: 40px;
+  padding: 18px 22px 16px;
+  box-shadow: 0 10px 22px rgba(26, 26, 30, .22);
+  position: sticky;
+  top: 16px;
+}
+
+.viewer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 18px;
+  padding: 0 6px;
+}
+
+.view-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  font-stretch: condensed;
+  overflow-wrap: anywhere;
+}
+
+.view-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.view-files a { color: #2D63D6; }
+
+.stage {
+  margin-top: 12px;
+  height: calc(100vh - 200px);
+  min-height: 300px;
+  border-radius: 24px;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border: 12px solid var(--bezel);
+}
+
+.stage img { display: block; max-width: none; }
+.stage.fit img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.stage.pixelated img { image-rendering: pixelated; }
+
+.view-hint {
+  margin: 10px 6px 0;
+  font-size: 14px;
+  color: #57555A;
+  max-width: 78ch;
+}
+
+/* Backgrounds behind the picture, switched by the black keys. */
+[data-bg="checker"] .stage {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(45deg, #CFCDD3 25%, transparent 25%, transparent 75%, #CFCDD3 75%),
+    linear-gradient(45deg, #CFCDD3 25%, transparent 25%, transparent 75%, #CFCDD3 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+[data-bg="light"] .stage { background: var(--rim); }
+[data-bg="dark"] .stage { background: #000000; }
+[data-bg="lcd"] .stage { background: var(--lcd); }
+[data-bg="case"] .stage { background: var(--body); }
+
+/* ---- Catalog: the MENU list ------------------------------------------------------------------- */
+.catalog {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--body);
+  color: var(--label);
+  border-radius: 28px;
+  padding: 16px 16px 20px;
+}
+
+/* fxMation logo (logo.svg, 796 x 140) at the top of the MENU list. */
+.brand {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin: 2px auto 16px;
+}
+
+.menu-group + .menu-group { margin-top: 18px; }
+
+.menu-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* The number is the key that jumps here (ALPHA then digit, or MENU then digit). */
+.menu-title .n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--rim);
+  color: var(--num-text);
+  font-size: 14px;
+}
+
+.menu-title .count { color: #C9C6CC; font-size: 13px; font-weight: 400; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 6px;
+}
+
+.group-faces .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.group-display .tiles,
+.group-preview .tiles { grid-template-columns: minmax(0, 1fr); }
+
+.tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 6px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ring);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.group-faces .tile { aspect-ratio: 644 / 1250; padding: 8px; }
+.group-display .tile { aspect-ratio: 478 / 248; }
+.group-preview .tile { aspect-ratio: auto; padding: 10px 8px; }
+
+.tile img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+/* Icons are ink only: shown on LCD green, as on the calculator. */
+.group-icons .tile,
+.group-preview .tile { background: var(--lcd); }
+.group-icons .tile img,
+.group-preview .tile img { image-rendering: pixelated; }
+
+.tile:hover { filter: brightness(1.12); }
+.tile[aria-current="true"] { box-shadow: 0 0 0 3px var(--yellow); }
+
+.empty { margin: 24px; max-width: 60ch; }
+
+/* ---- Narrower screens --------------------------------------------------------------------------- */
+@media (max-width: 1279px) {
+  .desk { grid-template-columns: auto minmax(0, 1fr); }
+  .catalog { grid-column: 1 / -1; position: static; max-height: none; margin-left: 20px; }
+}
+
+@media (max-width: 859px) {
+  .desk { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 14px; }
+  .device-slot { position: static; order: 2; }
+  .viewer { position: static; order: 1; border-radius: 28px; padding: 14px; }
+  .catalog { order: 3; margin-left: 0; }
+  .stage { height: 52vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key:active > img,
+  .key.pressed > img,
+  .key:active .legend,
+  .key.pressed .legend { transform: none; }
+}

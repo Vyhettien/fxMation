@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="136" viewBox="0 0 196 136">
+<title>Cursor pad (d-pad) - fxMation original artwork</title>
+<defs><clipPath id="pad-clip"><path d="M 0,68 Q 58.8,40.8 98,0 Q 137.2,40.8 196,68 Q 137.2,95.2 98,136 Q 58.8,95.2 0,68 Z"/></clipPath></defs>
+<path d="M 0,68 Q 58.8,40.8 98,0 Q 137.2,40.8 196,68 Q 137.2,95.2 98,136 Q 58.8,95.2 0,68 Z" fill="#343634"/>
+<path d="M 15.79,68 Q 65.11,45.18 98,10.95 Q 130.89,45.18 180.21,68 Q 130.89,90.82 98,125.05 Q 65.11,90.82 15.79,68 Z" fill="#A09EA2"/>
+<line x1="98" y1="68" x2="0" y2="0" fill="none" stroke="#343634" stroke-width="7" clip-path="url(#pad-clip)"/>
+<line x1="98" y1="68" x2="0" y2="136" fill="none" stroke="#343634" stroke-width="7" clip-path="url(#pad-clip)"/>
+<line x1="98" y1="68" x2="196" y2="0" fill="none" stroke="#343634" stroke-width="7" clip-path="url(#pad-clip)"/>
+<line x1="98" y1="68" x2="196" y2="136" fill="none" stroke="#343634" stroke-width="7" clip-path="url(#pad-clip)"/>
+<rect x="81" y="56.2" width="34" height="23.59" fill="#343634"/>
+</svg>
