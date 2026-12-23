@@ -1,0 +1,37 @@
+{
+  "name": "fxmation",
+  "displayName": "fxMation",
+  "version": "0.12.23",
+  "description": "Press keys, read the LCD screen, and record animations on the CASIO fx-580VN X Emulator via MCP, with Emulator-verified AI guides for every calculator mode (fxmation://guide).",
+  "logo": "img/fxMation-icon.svg",
+  "category": "Productivity",
+  "suggestedPrompts": [
+    "Kiểm tra kết nối máy tính fx-580VN X",
+    "Bấm máy giải phương trình 2x^2 - 5x + 2 = 0",
+    "Quay GIF quá trình bấm máy câu này",
+    "Mở dashboard fxMation"
+  ],
+  "author": {
+    "name": "Vyhettien"
+  },
+  "homepage": "https://github.com/Vyhettien/fxMation",
+  "repository": "https://github.com/Vyhettien/fxMation",
+  "license": "MIT",
+  "keywords": [
+    "casio",
+    "fx-580vnx",
+    "calculator",
+    "emulator",
+    "mcp",
+    "math",
+    "gif",
+    "mp4",
+    "keylog",
+    "fonts",
+    "education",
+    "teacher",
+    "vietnamese",
+    "claude-code",
+    "antigravity"
+  ]
+}

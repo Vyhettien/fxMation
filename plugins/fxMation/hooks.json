@@ -1,0 +1,11 @@
+{
+  "fxmation-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./hooks/session-start.ps1 -Format antigravity",
+        "timeout": 10
+      }
+    ]
+  }
+}

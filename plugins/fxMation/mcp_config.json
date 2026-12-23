@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fxMation": {
+      "command": "cmd.exe",
+      "args": ["/c", "fxMation-mcp.exe", "--launch"],
+      "cwd": "${PLUGIN_ROOT}/bin"
+    }
+  }
+}
