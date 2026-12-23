@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="644" height="1250" viewBox="0 0 644 1250">
+<title>fxMation calculator face, base without keys - original artwork</title>
+<defs><filter id="shell-shadow" x="-10%" y="-5%" width="120%" height="115%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1A1A1E" flood-opacity="0.28"/></filter><linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCDADE"/><stop offset="0.08" stop-color="#EEECEF"/><stop offset="0.92" stop-color="#EEECEF"/><stop offset="1" stop-color="#DCDADE"/></linearGradient></defs>
+<rect x="0" y="0" width="644" height="1250" fill="#ADACB0"/>
+<rect x="46" y="55" width="552" height="1136" rx="64" fill="url(#rim)" stroke="#8F8D92" stroke-width="1.5" filter="url(#shell-shadow)"/>
+<rect x="59" y="68" width="526" height="1108" rx="52" fill="#4B4D4C"/>
+<rect x="83" y="178" width="478" height="248" rx="28" fill="#121412"/>
+<rect x="104" y="216" width="436" height="182" rx="12" fill="#D7E2D5"/>
+</svg>

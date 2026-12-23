@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="100" viewBox="8 0 6 10">
+<title>fxMation LCD status icon A_icon_01 - original artwork</title>
+<defs><mask id="A_icon_01-cut0" maskUnits="userSpaceOnUse" x="0" y="0" width="192" height="10"><rect width="192" height="10" fill="#FFFFFF"/><path fill="#000000" d="M 10.263,7.3 L 10.263,3.45 L 9.412,3.45 L 9.412,7.3 Z"/><path fill="#000000" d="M 9.975,4.46 L 10.888,2.988 L 10.165,2.54 L 9.252,4.012 Z"/><path fill="#000000" d="M 9.877,3.55 L 12.123,3.55 L 12.123,2.7 L 9.877,2.7 Z"/><path fill="#000000" d="M 11.112,2.988 L 12.025,4.46 L 12.748,4.012 L 11.835,2.54 Z"/><path fill="#000000" d="M 11.738,3.45 L 11.738,7.3 L 12.588,7.3 L 12.588,3.45 Z"/><path fill="#000000" d="M 9.412,5.65 L 12.588,5.65 L 12.588,4.8 L 9.412,4.8 Z"/></mask></defs>
+<g mask="url(#A_icon_01-cut0)">
+<path fill="#1D2321" d="M 13.25,1.8 L 13.444,1.826 L 13.625,1.9 L 13.78,2.02 L 13.9,2.175 L 13.974,2.356 L 14,2.55 L 14,7.45 L 13.974,7.644 L 13.9,7.825 L 13.78,7.98 L 13.625,8.1 L 13.444,8.174 L 13.25,8.2 L 8.75,8.2 L 8.556,8.174 L 8.375,8.1 L 8.22,7.98 L 8.1,7.825 L 8.026,7.644 L 8,7.45 L 8,2.55 L 8.026,2.356 L 8.1,2.175 L 8.22,2.02 L 8.375,1.9 L 8.556,1.826 L 8.75,1.8 Z"/>
+</g>
+</svg>
