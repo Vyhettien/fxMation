@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="38" viewBox="0 0 56 38" data-name="Angle" data-layer="COMPLEX_SHIFT" data-key="[ENG]">
+  <rect id="cap-bg" x="0.5" y="0.5" width="55" height="37" rx="6" fill="#363A45" stroke="#484D5B" stroke-width="1" />
+  <g id="cap-glyph" fill="#B288F8">
+    <polyline points="13.5,28.4 13.5,18.8 19.3,18.8" fill="none" stroke="#B288F8" stroke-width="2.1" stroke-linecap="square" />
+    <text x="28" y="24.2" font-family="'STIX Two Math', 'STIX Two Text', serif" font-size="20.2" font-weight="700" font-style="normal" text-anchor="middle" fill="#F2C957" stroke="#F2C957" stroke-width="0.45" paint-order="stroke fill">∠</text>
+    <polyline points="36.7,18.8 42.5,18.8 42.5,28.4" fill="none" stroke="#B288F8" stroke-width="2.1" stroke-linecap="square" />
+  </g>
+</svg>

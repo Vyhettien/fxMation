@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="38" viewBox="0 0 56 38" data-name="x_Power" data-layer="KEY" data-key="[^]">
+  <rect id="cap-bg" x="0.5" y="0.5" width="55" height="37" rx="6" fill="#363A45" stroke="#484D5B" stroke-width="1"/>
+  <g id="cap-glyph" fill="#F1F3F7">
+    <text x="23.2" y="27.8" font-family="'STIX Two Text', 'STIX Two Math', serif" font-size="24" font-weight="700" font-style="italic" text-anchor="middle" fill="#F1F3F7" stroke="#F1F3F7" stroke-width="0.45" paint-order="stroke fill">x</text>
+    <rect x="31.8" y="7.2" width="7.0" height="8.4" rx="0.9"/>
+  </g>
+</svg>

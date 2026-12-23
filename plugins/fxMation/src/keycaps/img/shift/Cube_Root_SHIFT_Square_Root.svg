@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="38" viewBox="0 0 56 38" data-name="Cube_Root" data-layer="SHIFT" data-key="[Square Root]">
+  <rect id="cap-bg" x="0.5" y="0.5" width="55" height="37" rx="6" fill="#363A45" stroke="#484D5B" stroke-width="1" />
+  <g id="cap-glyph" fill="#F2C957">
+    <text x="13.8" y="16.8" font-family="Rajdhani, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">3</text>
+    <polyline points="15.2,20.8 18.8,20.8 23.0,29.5 27.8,8.2 45.0,8.2" fill="none" stroke="#F2C957" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="30.5" y="13.2" width="12.0" height="13.4" rx="1.0" />
+  </g>
+</svg>

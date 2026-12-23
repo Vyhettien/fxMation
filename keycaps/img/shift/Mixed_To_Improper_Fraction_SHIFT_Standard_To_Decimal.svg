@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="38" viewBox="0 0 64 38" data-name="Mixed_To_Improper_Fraction" data-layer="SHIFT" data-key="[S&lt;&gt;D]">
+  <rect id="cap-bg" x="0.5" y="0.5" width="63" height="37" rx="6" fill="#363A45" stroke="#484D5B" stroke-width="1"/>
+  <g id="cap-glyph" fill="#F2C957">
+    <text x="9.8" y="23.8" font-family="'STIX Two Text', 'STIX Two Math', serif" font-size="16" font-weight="700" font-style="italic" text-anchor="middle" fill="#F2C957" stroke="#F2C957" stroke-width="0.3" paint-order="stroke fill">a</text>
+    <text x="20.2" y="14.8" font-family="'STIX Two Text', 'STIX Two Math', serif" font-size="14.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#F2C957" stroke="#F2C957" stroke-width="0.3" paint-order="stroke fill">b</text>
+    <rect x="14.8" y="18.0" width="11.0" height="1.7"/>
+    <text x="20.2" y="31.0" font-family="'STIX Two Text', 'STIX Two Math', serif" font-size="14.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#F2C957" stroke="#F2C957" stroke-width="0.3" paint-order="stroke fill">c</text>
+    <text x="35.6" y="24.2" font-family="'STIX Two Math', 'STIX Two Text', serif" font-size="16.5" font-weight="700" font-style="normal" text-anchor="middle" fill="#F2C957" stroke="#F2C957" stroke-width="0.5" paint-order="stroke fill">⇔</text>
+    <text x="50.8" y="14.8" font-family="'STIX Two Text', 'STIX Two Math', serif" font-size="14.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#F2C957" stroke="#F2C957" stroke-width="0.3" paint-order="stroke fill">d</text>
+    <rect x="45.3" y="18.0" width="11.0" height="1.7"/>
+    <text x="50.8" y="31.0" font-family="'STIX Two Text', 'STIX Two Math', serif" font-size="14.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#F2C957" stroke="#F2C957" stroke-width="0.3" paint-order="stroke fill">c</text>
+  </g>
+</svg>

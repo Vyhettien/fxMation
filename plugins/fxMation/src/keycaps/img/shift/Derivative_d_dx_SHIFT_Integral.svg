@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="38" viewBox="0 0 56 38" data-name="Derivative_d_dx" data-layer="SHIFT" data-key="[Integral]">
+  <rect id="cap-bg" x="0.5" y="0.5" width="55" height="37" rx="6" fill="#363A45" stroke="#484D5B" stroke-width="1"/>
+  <g id="cap-glyph" fill="#F2C957">
+    <text x="20.6" y="15.0" font-family="Rajdhani, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">d</text>
+    <rect x="10.8" y="18.0" width="19.5" height="1.9"/>
+    <text x="16.4" y="31.4" font-family="Rajdhani, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">d</text>
+    <text x="24.8" y="31.4" font-family="'STIX Two Text', 'STIX Two Math', serif" font-size="15" font-weight="700" font-style="italic" text-anchor="middle" fill="#F2C957" stroke="#F2C957" stroke-width="0.35" paint-order="stroke fill">x</text>
+    <rect x="33.4" y="11.8" width="10.0" height="14.4" rx="1.0"/>
+  </g>
+</svg>

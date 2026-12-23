@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="38" viewBox="0 0 56 38" data-name="10_Power" data-layer="SHIFT" data-key="[log(a,b)]">
+  <rect id="cap-bg" x="0.5" y="0.5" width="55" height="37" rx="6" fill="#363A45" stroke="#484D5B" stroke-width="1" />
+  <g id="cap-glyph" fill="#F2C957">
+    <text x="22.8" y="27.2" font-family="Rajdhani, 'Segoe UI', Arial, sans-serif" font-size="21.5" font-weight="600" text-anchor="middle" letter-spacing="0.6">10</text>
+    <rect x="33.4" y="7.2" width="7.0" height="8.4" rx="0.9" />
+  </g>
+</svg>
